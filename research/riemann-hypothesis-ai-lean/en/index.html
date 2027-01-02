@@ -16,7 +16,7 @@
 
 <h2>1. Formal verification status and research questions</h2>
 <p>On 20 November 2026, Levent Alpöge announced a proof of the Riemann Hypothesis found in collaboration with Claude, extending to GRH for Dirichlet L-functions, together with a Lean development of roughly 17 million lines. The following day the Lean and Mathlib communities issued a joint statement certifying the correctness of the formal statement and proof: the library builds, the theorem is exactly Mathlib's Riemann Hypothesis, and the exported proof is accepted by Lean's kernel and multiple independent checkers.</p>
-<p>That largely settled the immediate authenticity question. It did not settle the mathematical one: <strong>what is this proof actually doing?</strong> If Claude participated in discovery and proof architecture, where should we look for its mathematical contribution and how could we verify it?</p>
+<p>The communities expressed full confidence in the statement and proof. That largely settled the immediate authenticity question. It did not settle the mathematical one: <strong>what is this proof actually doing?</strong> If Claude participated in discovery and proof architecture, where should we look for its mathematical contribution and how could we verify it?</p>
 
 <h2>2. Tracing dependencies through the theorem spine</h2>
 <p>We pinned the public source and traced the final theorem backwards:</p>
@@ -27,7 +27,7 @@
 <h2>3. How does geometric divisibility become information about primes?</h2>
 <p>An arithmetic object carries a p-adic valuation at each prime p. Weighting those local divisibilities by <code>log p</code> and summing turns them into a global additive quantity. The von Mangoldt function is built for exactly this prime-power weighting:</p>
 <p><strong>Λ(p<sup>k</sup>) = log p.</strong></p>
-<p>This creates a natural bridge from local divisibility to weighted prime sums. Finite-group Fourier decomposition using Dirichlet characters then projects the global statistic into individual L-function components.</p>
+<p>This creates a natural bridge from local divisibility to weighted prime sums. Finite-group Fourier decomposition using Dirichlet characters then projects information about residues or Galois orbits into individual L-function components.</p>
 <p>The conceptual route becomes visible: <strong>valuation → Λ-weighted prime statistic → character component → zero detection.</strong></p>
 
 <h2>4. The exponent one half and the square-root tradeoff</h2>
@@ -37,12 +37,12 @@
 <p>The author's public architecture and current human exposition place <strong>m ≍ √x</strong> at the square-root balance, and the schematic <code>x/m</code> versus <code>m</code> model reflects that tradeoff. The more precise claim is that the 1/2 threshold is <strong>consistent with the iterated-theta multiplicity square-root tradeoff</strong>, rather than appearing only at the final functional-equation step. Until the main inequality <code>(M)</code> is fully reconstructed in human mathematics, this schematic balance should not be presented as a fully closed source-level causal theorem.</p>
 
 <h2>5. Local Gser theory: initial hypothesis and revision</h2>
-<p>The local theta/formal-group branch initially looked like the likely breakthrough: <code>Gser</code>, <code>BetaHyp</code>, <code>BetaIsG</code>, <code>F1</code>, <code>F2</code> and <code>NormRel</code>. But when unpacked, much of this machinery aligns with recognizable structures from height-two formal groups, CM isogeny distributions, prime-to-p torsion under good reduction, and Dwork-style integrality and rigidity.</p>
+<p>The local theta/formal-group branch initially looked like the likely breakthrough: <code>Gser</code>, <code>BetaHyp</code>, <code>BetaIsG</code>, <code>F1</code>, <code>F2</code> and <code>NormRel</code>. On closer inspection, Gser looks more like a canonical normal form subject to specific biextension and Frobenius conditions. Much of this machinery aligns with recognizable structures from height-two formal logarithms, CM isogeny distributions, prime-to-p torsion under good reduction, and Dwork-style integrality and rigidity.</p>
 <p>The local theory remains relevant and novelty is unresolved. The bounded finding is that <strong>this source audit did not establish an isolable local theorem nucleus already supported by evidence of literature priority.</strong> Structural matches to height-two formal groups, CM and Dwork-style machinery are enough to weaken the early hypothesis that Gser is obviously the wholly new core, but structural similarity or a literature no-hit cannot disprove novelty.</p>
 
 <h2>6. Global quantitative bottleneck and novelty candidate: Count* → VWin</h2>
 <p>Following the dependency chain further shifts attention to <code>VWin</code>. Literally, the source presents <code>VWin</code> as a uniform cohomological / Sha-length window property: the underlying <code>VVle</code> controls weighted sums of <code>shaLen</code> over primes, and the window machinery propagates this across families of characters. It is assembled from quantitative statements such as <code>CountI</code>, <code>CountII</code>, <code>CountIII</code>, <code>CountV</code>, <code>CountZ</code> and <code>LemmaK</code>.</p>
-<p><code>LemmaK</code>, for example, requires finiteness of certain H² groups together with a uniform growth bound for their cardinalities. Interpreting this region as preventing projection, integral-lattice or denominator losses from erasing multiplicity is a downstream architectural explanation, not the literal statement of <code>VWin</code>; those two levels should be kept distinct.</p>
+<p><code>LemmaK</code>, for example, requires finiteness of certain H² groups together with a uniform growth bound for their cardinalities. Interpreting this region as preventing Hecke or Fourier projection, integral-lattice or denominator losses from erasing multiplicity is a downstream architectural explanation, not the literal statement of <code>VWin</code>; those two levels should be kept distinct.</p>
 <p>Our strongest current theorem-level novelty candidate is therefore the <code>Count*</code> / <code>LemmaK</code> / <code>VWin</code> global quantitative chain. It is genuinely load-bearing in the source dependency graph, but <strong>load-bearing and necessary do not imply literature novelty</strong>. Names such as <code>LiteratureRankNHypothesis</code> and <code>WindowBoundOfLiteratureLevel</code> also remind us that the pipeline explicitly mixes literature-level inputs with internal quantitative development.</p>
 <p>So the claim here is only “novelty candidate,” not a priority verdict. Historical novelty still requires theorem-by-theorem literature collision work.</p>
 
@@ -58,7 +58,7 @@
 <p>Mathematical truth does not become weaker because AI was used. But authorship, credit, explanatory responsibility and the question of who first saw the new concept become much more complicated.</p>
 
 <h2>8. Current findings and open questions</h2>
-<div class="boundary-box"><strong>The published Lean formal artifact has passed the currently public independent formal verification, and its mathematical architecture can already be reconstructed at a level precise enough for targeted human criticism:</strong><br><br>
+<div class="boundary-box"><strong>We have yet to reconstruct all the mathematical details or establish historical priority for any lemma. The published Lean formal artifact has passed the currently public independent formal verification, and its mathematical architecture can already be reconstructed at a level precise enough for targeted human criticism:</strong><br><br>
 classical height-two / CM local arithmetic<br>
 → theta-lift divisibility<br>
 → repeat m times → multiplicity<br>
@@ -67,7 +67,7 @@ classical height-two / CM local arithmetic<br>
 → square-root prime / character estimate with m ≍ √x<br>
 → Dirichlet GRH<br>
 → RH.<br><br>
-<strong>Our current novelty hypothesis is that the most important target may be less a single magic lemma than this cross-domain architecture; within it, Count*/LemmaK/VWin is the strongest current theorem-level candidate. This remains a hypothesis for literature audit, not a historical priority verdict.</strong></div>
+<strong>Our current novelty hypothesis is that the most important target may be less a single magic lemma than the architecture connecting formal groups, complex multiplication, theta lifting, automorphic forms, Galois cohomology and analytic zero detection; within it, Count*/LemmaK/VWin is the strongest current theorem-level candidate. This remains a hypothesis for literature audit, not a historical priority verdict.</strong></div>
 
 <h2>Sources &amp; verification</h2>
 <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">Levent Alpöge, announcement and mathematical sketch ↗</a></p>

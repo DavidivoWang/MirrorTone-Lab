@@ -12,7 +12,7 @@
 <header class="site-header" id="siteHeader"><div class="header-container"><a class="brand" href="../../"><span class="brand-name"><strong>MirrorTone</strong><small>LABORATORY</small></span></a><nav class="nav" id="nav" aria-label="網站導覽"><a href="../../">首頁</a><a href="../">公開研究</a><a href="../../signals/">前沿訊號</a><a href="../../#library">Public Library</a></nav><div class="header-actions"><a class="lang-button" href="en/">English</a><button class="menu-button" id="menuToggle" aria-controls="nav" aria-expanded="false" aria-label="開啟選單" type="button"><span></span><span></span></button></div></div></header>
 <main><section class="subpage-hero"><div class="shell"><div class="eyebrow">PUBLIC RESEARCH ESSAY · 2026.11.22</div><div class="signal-entry-date">SOURCE-LEVEL AUDIT · RIEMANN HYPOTHESIS · LEAN</div><h1>Alpöge–Claude 黎曼猜想證明：形式驗證與數學機制</h1><p>本研究以約 1,700 萬行 Lean 的公開證明為對象，分別查核形式驗證狀態、數學機制及尚待釐清的原創性。</p><div class="subnav"><a href="../">返回 Public Research</a><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean 社群驗證聲明 ↗</a></div></div></section>
 <section class="content-page"><div class="shell"><div class="prose">
-<div class="boundary-box"><strong>截至 2026-11-23 的狀態：</strong>所發布的 Lean formal artifact 已通過目前公開的一手獨立形式驗證，包括 full build、statement matching、axiom audit、Lean kernel／獨立 checker 等檢查；Lean／Mathlib communities 已公開表示對其 statement 與 proof 有充分信心。這不等同於 Clay Mathematics Institute 已完成認定，也不等同於全球數學共同體的歷史／priority acceptance 已完成；CMI 目前仍把 RH 列為 Unsolved。本文因此把「形式正確性」「數學機制」「原創性／priority」「制度性 acceptance」分開。</div>
+<div class="boundary-box"><strong>截至 2026-11-23 的狀態：</strong>所發布的 Lean formal artifact 已通過目前公開的一手獨立形式驗證，包括 full build、statement matching、axiom audit、Lean kernel／獨立 checker 等檢查；Lean／Mathlib communities 已公開表示對其 statement 與 proof 有充分信心。這不等同於 Clay Mathematics Institute 已完成認定，也不等同於全球數學共同體的歷史／priority acceptance 已完成；截至該日，CMI 仍把 RH 列為 Unsolved。本文因此把「形式正確性」「數學機制」「原創性／priority」「制度性 acceptance」分開。</div>
 
 <h2>一、形式驗證狀態與研究問題</h2>
 <p>2026 年 11 月 20 日，數學家 Levent Alpöge 宣布，他與 Claude 合作找到黎曼猜想的證明，方法並延伸到 Dirichlet L-functions 的廣義黎曼猜想；同時釋出約 1,700 萬行的 Lean formalization。一天後，Lean 與 Mathlib 社群發布聯合聲明，表示對證明正確性有充分信心，並明確認證四件事：Mathlib 中的 RH statement 正確、整個 library 可成功編譯、所證 theorem 確實就是該 statement、以及 exported proof 能通過 Lean kernel 與多個獨立 checker。</p>
@@ -38,24 +38,24 @@
 <p>若 m 是 lift chain 的長度，作者公開架構與目前的人類 exposition 都把 <strong>m ≍ √x</strong> 放在 square-root balance 的位置；簡化模型中的 <code>x/m</code> 與 <code>m</code> 也呈現這個平衡。更精確的說法是：<strong>1/2 threshold 與 iterated-theta multiplicity 的 square-root trade-off 相一致</strong>，而不是最後只靠 symmetry 才出現；在主 inequality <code>(M)</code> 尚未被完整人類重建前，不把這個簡化模型寫成已逐項閉合的 source-level 因果定理。</p>
 
 <h2>五、局部理論 Gser：初始假說與修正</h2>
-<p>source-level audit 的一個重要價值，是允許我們改判。最早最吸睛的是 local theta／formal-group branch：<code>Gser</code>、<code>BetaHyp</code>、<code>BetaIsG</code>、<code>F1</code>、<code>F2</code>、<code>NormRel</code>。它們看起來像某個完全新的 kernel 機器。</p>
+<p>查核原始碼的一個重要價值，是允許我們改判。最早最吸睛的是 local theta／formal-group branch：<code>Gser</code>、<code>BetaHyp</code>、<code>BetaIsG</code>、<code>F1</code>、<code>F2</code>、<code>NormRel</code>。它們看起來像某個完全新的 kernel 機器。</p>
 <p>但逐層拆開後，<code>Gser</code> 更像滿足特定 biextension／Frobenius 條件的 canonical normal form；底下可以辨認出 height-two formal logarithm、CM isogeny distribution、good-reduction prime-to-p torsion 與 Dwork-style integrality／rigidity 的結構。</p>
-<p>這不表示 local branch 不重要，也不表示其中沒有新 theorem。更精確的結論是：<strong>本輪 source audit 沒有建立一個可明確隔離、且已有文獻證據支持其首創性的 local theorem nucleus。</strong>多個結構能與 height-two formal groups、CM、Dwork-style machinery 對位，足以降低「Gser 顯然就是全新核心」的信心；但 structural similarity 或 no-hit 都不能反證 novelty。</p>
+<p>這不表示 local branch 不重要，也不表示其中沒有新 theorem。更精確的結論是：<strong>本次原始碼查核 沒有建立一個可明確隔離、且已有文獻證據支持其首創性的 local theorem nucleus。</strong>多個結構能與 height-two formal groups、CM、Dwork-style machinery 對位，足以降低「Gser 顯然就是全新核心」的信心；但 structural similarity 或 no-hit 都不能反證 novelty。</p>
 
 <h2>六、global quantitative bottleneck 與 novelty candidate：Count* → VWin</h2>
 <p>往 final chain 上游追後，焦點移到 <code>VWin</code>。從 source literal statement 看，<code>VWin</code> 更直接是一個 uniform cohomological／Sha-length window property：底層 <code>VVle</code> 對各 prime 上的 <code>shaLen</code> weighted sum 給出控制，再把這類控制放進一整族 character/window；其上游由 <code>CountI</code>、<code>CountII</code>、<code>CountIII</code>、<code>CountV</code>、<code>CountZ</code> 與 <code>LemmaK</code> 等 quantitative statements 組裝。</p>
 <p><code>LemmaK</code> 本身要求某些 H² 群有限，並對其 cardinality growth 給出統一上界。把這整區解讀成「防止 Hecke／Fourier projection、integral lattice 或 denominator losses 把 multiplicity 吃掉」是 downstream proof architecture 的功能性解釋，不是 <code>VWin</code> theorem literal content；兩層需要分開。</p>
 <p>因此目前最強的 theorem-level novelty candidate，是 <code>Count*</code>／<code>LemmaK</code>／<code>VWin</code> 這條 global quantitative chain。它確實是 source dependency 中的承重 bottleneck；但 <strong>承重／必要不等於文獻首創</strong>。<code>LiteratureRankNHypothesis</code>、<code>WindowBoundOfLiteratureLevel</code> 等命名也提醒我們，這條管線明確混合 literature-level inputs 與 repo 內部 quantitative development。</p>
-<p>所以這裡只保留 novelty candidate，不作 priority verdict。要說哪一條 theorem 在文獻中第一次出現，仍需要 theorem-by-theorem literature collision audit。</p>
+<p>所以這裡只保留 novelty candidate，不判定首創權。要說哪一條 theorem 在文獻中第一次出現，仍需要 theorem-by-theorem literature collision audit。</p>
 
 <div class="repo-cards">
 <div class="repo-card"><h3>形式層</h3><p><strong>PASS。</strong> 社群已獨立驗證 RH statement、full build、proof target 與 kernel validity。</p></div>
 <div class="repo-card"><h3>機制層</h3><p><strong>已可辨識。</strong> iterated theta lifts 提供 multiplicity，global arithmetic control 保住它，最後形成 square-root prime/character bound。</p></div>
-<div class="repo-card"><h3>Novelty 層</h3><p><strong>仍開放。</strong> 本輪未建立 local novelty nucleus；Count*/LemmaK/VWin 是目前最強的 global novelty candidate，但承重不等於首創，仍需 theorem-by-theorem 文獻審核。</p></div>
+<div class="repo-card"><h3>原創性層面</h3><p><strong>仍開放。</strong> 本輪未建立 local novelty nucleus；Count*/LemmaK/VWin 是目前最強的 global novelty candidate，但承重不等於首創，仍需 theorem-by-theorem 文獻審核。</p></div>
 </div>
 
 <h2>七、AI 參與數學發現的證據與歸因</h2>
-<p>Alpöge 自己的描述很關鍵：他的公開自述記載自己先把問題帶到正確的 analogue，之後 Claude 在接近終點時大幅超前，並提出把 theta-lift chain 長度選為 √X 的建議。</p>
+<p>Alpöge 自己的描述很關鍵：按他的公開自述，Claude 的工作超出了將人類已完成的證明形式化的範圍。Alpöge 先找到恰當的類比，之後 Claude 在接近終點時大幅超前，並提出把 theta-lift chain 長度選為 √X 的建議。</p>
 <p>如果這個 provenance 被後續歷史材料進一步確認，那這次事件可作為以下研究方向的案例：<strong>AI 參與跨領域 proof architecture 的生成，並把 formal verification 與 mathematical discovery 接在同一條工作鏈上。</strong></p>
 <p>這也回到我們一開始的疑問。數學的真理判準不會因為用了 AI 就改變；一個 proof 若成立，它不會因工具而變假。但 authorship、credit、理解責任、以及「誰首先辨認出證明中的新概念」會變得比過去複雜得多。</p>
 
@@ -72,7 +72,7 @@ classical height-2 / CM local arithmetic<br>
 → RH.<br><br>
 <strong>目前的 novelty hypothesis 是：真正值得優先檢驗的可能不是一條孤立魔法 lemma，而是這個跨 formal groups、CM、theta lifting、automorphic forms、Galois cohomology 與 analytic zero detection 的 proof architecture；其中 Count*/LemmaK/VWin 一帶是最強的 theorem-level candidate。這仍不是 literature-priority verdict。</strong></div>
 
-<h2>Sources &amp; verification</h2>
+<h2>來源與查核</h2>
 <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">Levent Alpöge, announcement / mathematical sketch ↗</a></p>
 <p><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean &amp; Mathlib communities, joint verification statement ↗</a></p>
 <p><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener noreferrer">Andrew Sutherland, verification files and independent checks ↗</a></p>
